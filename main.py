@@ -25,7 +25,10 @@ def main() -> None:
     # Re-read from disk and verify it matches exactly.
     with open(OUTPUT_PATH, "r", encoding="utf-8", newline="") as f:
         written = f.read()
-    assert written == ENTRY, "written file does not match entry"
+    assert written == ENTRY, (
+        f"written file does not match entry: "
+        f"wrote {len(written)} chars, entry is {len(ENTRY)}"
+    )
     assert 1 <= len(written) <= 200, "written length out of range"
     assert "\n" not in written, "written file is not a single line"
 
